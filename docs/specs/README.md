@@ -18,15 +18,17 @@ expected behavior (the issue is the spec).
 2. **Open questions answered:** anything marked as unknown is checked
    (a spike: a few requests or a quick script, nothing merged) and the answer
    written into the spec. A spec with open questions isn't ready.
-3. **Approved:** a person reads it and sets `Status: Approved`. From here,
-   changing scope means editing the spec first: in the implementing PR,
-   before the code that depends on the change.
-4. **Implemented:** the PR that ships it links the spec, maps every
-   acceptance criterion to the test or check that proves it, and sets
-   `Status: Implemented`. Criteria tagged **[post-deploy]** can only be
-   checked on production: they're checked after the first production run
-   and their proof is added in a follow-up commit. If one fails, the spec
-   goes back to `Approved` with a note.
+3. **Approved:** a person reads it and sets `Status: Approved`. Only a
+   person sets or changes this status, never an agent. From here, changing
+   the goals, non-goals or acceptance criteria needs the approver's
+   explicit OK, given in the PR, before the code that depends on the
+   change. Fixing a typo or a broken link doesn't.
+4. **Implemented:** the PR that ships it links the spec, fills its
+   Verification table with the test or check that proves each criterion,
+   and sets `Status: Implemented`. Criteria tagged **[post-deploy]** can
+   only be checked on production: a follow-up docs PR fills their rows
+   after the first production run. If one fails, that PR sets the status
+   back to `Approved` and opens an issue for the failure.
 
 The status lives only in the spec's header, so it can't drift.
 
@@ -38,8 +40,10 @@ The status lives only in the spec's header, so it can't drift.
   isn't a criterion; "a 404 board closes nothing and is reported once" is.
 - Every criterion is proved by a test whose name starts with its id
   (`it("0001-AC3: a 404 board closes nothing", …)`), or by a check named in
-  the PR (a command and its output) when a test can't prove it. A grep for
-  the id finds its proof.
+  the spec's Verification table (a command and its output) when a test
+  can't prove it. The Verification table is the record; the PR description
+  links to it. A grep for the id with its colon (`0001-AC1:`, so it
+  doesn't also match `0001-AC10`) finds its test.
 - Non-goals are as important as goals: they stop scope creep, for people
   and for agents.
 

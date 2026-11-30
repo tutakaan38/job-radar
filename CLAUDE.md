@@ -51,9 +51,12 @@ the ones for every package it touches pass locally.
     acceptance criteria, naming each proving test after its id
     (`0001-AC3: …`).
   - Stop and ask when a criterion is ambiguous or can't be met as written.
+    Don't edit an approved spec's goals, non-goals or criteria to make the
+    code fit without the approver's explicit OK, and never set or change
+    `Status: Approved` yourself.
   - When a change needs a spec and none exists, you may draft one from
-    `TEMPLATE.md` (status `Draft`) and ask for approval. Don't implement it
-    in the same step.
+    `TEMPLATE.md` (status `Draft`) and ask for approval. Implement it in a
+    separate PR, after a person sets it to `Approved`.
 - Update the README when behavior, settings, sources or the API change.
 - Respect source terms: never add a source whose terms forbid aggregation, and
   keep aggregator listings linking back to the aggregator. Only employer boards

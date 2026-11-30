@@ -3,9 +3,10 @@
 ## Map
 
 - `src/sources/`: one adapter per source, **fetch and map only** (to `RawJob`).
-  Register it in `src/sources/index.ts` and set `feeds` to its curated board
-  tokens (the pipeline closes the roles of a board removed from the list
-  through it). Which copy wins de-duplication is decided by `kind`, not by
+  Register it in `src/sources/index.ts`. For per-company board sources
+  (ATS), set `feeds` to its curated board tokens: the pipeline closes the
+  roles of every other feed of that source, which is how a board removed
+  from the list closes. Never set `feeds` on an aggregator. Which copy wins de-duplication is decided by `kind`, not by
   the order in `index.ts`: `ats` beats `aggregator` (`SOURCE_RANK` in
   `ingestion/pipeline.ts`), then the source id alphabetically. Curated
   boards are in `companies.ts`.

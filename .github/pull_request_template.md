@@ -4,12 +4,10 @@
 
 ## Spec
 
-<!-- For behavior changes: the spec in docs/specs/ and its status.
+<!-- For behavior changes: link the spec in docs/specs/. Its Verification
+     table is where each acceptance criterion's proof is recorded; fill it
+     in the spec, not here.
      Write "None" for refactors, dependency bumps and obvious bug fixes. -->
-
-| AC | Proved by (test name or command) |
-| --- | --- |
-|  |  |
 
 ## Impact
 
