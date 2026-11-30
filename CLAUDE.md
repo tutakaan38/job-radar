@@ -29,12 +29,35 @@ npm run lint && npm run typecheck && npm test && npm run build
 CI (`.github/workflows/ci.yml`) runs exactly these. A change is not done until
 the ones for every package it touches pass locally.
 
+## Agents
+
+Defined in `.claude/agents/`, each with its own tools and output format:
+
+| Agent | Does | Can edit |
+| --- | --- | --- |
+| `planner` | Issue or approved spec → steps mapped to criteria, impact, questions | nothing |
+| `test-writer` | Failing tests named after each criterion id | `*/test/**` only |
+| `implementer` | Code that makes those tests pass; fills the spec's Verification | code, README, spec |
+| `reviewer` | Diff vs. spec, checks, production impact → verdict | nothing |
+
+For a change that needs a spec: `planner` → a person approves the plan →
+`test-writer` → `implementer` → `reviewer` → a person merges. Each agent
+starts with only what it's handed (the spec, the plan, the previous
+report), so pass those along explicitly. Small exempt changes can skip the
+planner and test-writer, never the reviewer.
+
+"Can edit" is enforced by tools where it can be: `planner` and `reviewer`
+have no Edit or Write tool. They keep Bash to read git and run checks, so
+their read-only rule is an instruction, backed by the denies in
+`.claude/settings.json`, not a sandbox.
+
 ## Rules
 
 - **Merging to `master` deploys to production.** Before any merge (your own PRs
-  and Dependabot's), have a separate agent independently review the diff,
-  the test results and the production impact (memory and CPU on the 512 MB
-  machine, request volume to sources), and report its verdict before merging.
+  and Dependabot's), have the `reviewer` agent independently review the
+  diff, the test results and the production impact (memory and CPU on the
+  512 MB machine, request volume to sources), and report its verdict before
+  merging. Merge only on `MERGE`, and only with the person's OK.
   Reason: on 2026-11-10 a batch merged without review made production very slow.
 - Work on a branch (`feat/…`, `fix/…`, `perf/…`, `chore/…`), never on `master`.
 - Commits use Conventional Commits in lowercase (`fix: …`, `feat: …`), with a
