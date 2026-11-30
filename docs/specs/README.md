@@ -19,16 +19,19 @@ expected behavior (the issue is the spec).
    (a spike: a few requests or a quick script, nothing merged) and the answer
    written into the spec. A spec with open questions isn't ready.
 3. **Approved:** a person reads it and sets `Status: Approved`. Only a
-   person sets or changes this status, never an agent. From here, changing
+   person sets a spec to `Approved`, including back to it after a failed
+   post-deploy check; an agent may propose it, never make it. From here,
+   changing
    the goals, non-goals or acceptance criteria needs the approver's
    explicit OK, given in the PR, before the code that depends on the
    change. Fixing a typo or a broken link doesn't.
 4. **Implemented:** the PR that ships it links the spec, fills its
    Verification table with the test or check that proves each criterion,
-   and sets `Status: Implemented`. Criteria tagged **[post-deploy]** can
-   only be checked on production: a follow-up docs PR fills their rows
-   after the first production run. If one fails, that PR sets the status
-   back to `Approved` and opens an issue for the failure.
+   and moves it from `Approved` to `Implemented` (an agent may do this).
+   Criteria tagged **[post-deploy]** can only be checked on production: a
+   follow-up docs PR fills their rows after the first production run. If
+   one fails, that PR opens an issue for the failure and asks a person to
+   set the status back to `Approved`.
 
 The status lives only in the spec's header, so it can't drift.
 

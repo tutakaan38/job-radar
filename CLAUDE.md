@@ -52,8 +52,9 @@ the ones for every package it touches pass locally.
     (`0001-AC3: …`).
   - Stop and ask when a criterion is ambiguous or can't be met as written.
     Don't edit an approved spec's goals, non-goals or criteria to make the
-    code fit without the approver's explicit OK, and never set or change
-    `Status: Approved` yourself.
+    code fit without the approver's explicit OK. Never set a spec to
+    `Approved` yourself (only a person does); the implementing PR moves it
+    from `Approved` to `Implemented`.
   - When a change needs a spec and none exists, you may draft one from
     `TEMPLATE.md` (status `Draft`) and ask for approval. Implement it in a
     separate PR, after a person sets it to `Approved`.

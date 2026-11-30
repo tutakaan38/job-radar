@@ -44,8 +44,9 @@ What could go wrong in production, how we'd notice, and how to undo it.
 
 ## Verification
 
-How each AC is proved (test file and name, or command), filled in by the
-implementing PR.
+How each AC is proved (test file and name, or command). This table is
+the record of proof: the implementing PR fills it in, and a follow-up docs
+PR fills the [post-deploy] rows after the first production run.
 
 | AC | Proved by |
 | --- | --- |

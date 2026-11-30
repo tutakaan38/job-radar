@@ -51,8 +51,9 @@ Teamtailor boards themselves.
 - Endpoint per company: `https://{token}.teamtailor.com/jobs.rss`
   (checked Oct 28, 2026 on a sample site: 16 items). The feed is XML, so the
   adapter needs a small, dependency-free RSS item parser:
-  - It first checks that the response is an RSS document (an `<rss>` root
-    with a `<channel>`). Anything else (an HTML page, a bot wall, a
+  - It first checks that the response is a whole RSS document: an `<rss>`
+    root with a `<channel>`, both closed (`</channel>`, `</rss>`), so a
+    truncated body isn't read as a complete board. Anything else (an HTML page, a bot wall, a
     maintenance page, an empty body) throws, so `fetchBoards` reports the
     board as a feed error and nothing is closed. Only a valid channel with
     zero items is an empty, complete board.
@@ -120,8 +121,9 @@ Ids are prefixed with the spec number; tests are named after them
   source runs, then the board is read normally. Given a board that keeps
   failing (timeouts or 5xx), then its stored roles stay open and the error
   is reported for that feed only.
-- **0001-AC9.** Given a 200 response that isn't an RSS document (an HTML
-  career page, a bot wall, an empty body, a redirect to another page),
+- **0001-AC9.** Given a 200 response that isn't a whole RSS document (an
+  HTML career page, a bot wall, an empty body, a redirect to another page,
+  a feed cut off before `</channel>` or `</rss>`),
   when the source runs, then that board is reported as a feed error, none
   of its stored roles is closed, and the other boards are processed
   normally. This holds for boards of any size, including those under the
@@ -141,7 +143,8 @@ Ids are prefixed with the spec number; tests are named after them
 - **0001-AC12.** Given the seed list, when
   `npm run ingest -- --force teamtailor` runs locally, then every board is
   read without errors, and `/api/stats` lists `teamtailor` with
-  `lastRun.status` equal to `ok`, no errors and `openJobs` of at least 1.
+  `lastRun.status` equal to `ok`, `lastRun.errorCount` equal to 0 and
+  `openJobs` of at least 1.
   **[post-deploy]** the same holds on production after the first
   scheduled run, read at least 10 minutes after it finishes (`/api/stats`
   is cached for 10 minutes).
@@ -190,7 +193,9 @@ Ids are prefixed with the spec number; tests are named after them
 - [ ] **4. Rate limits or bot protection** on the feed at one request per
       board twice a day, and **what a deactivated or unknown board
       returns** (404, or a redirect to another page). This decides whether
-      it reaches 0001-AC7 or 0001-AC9.
+      it reaches 0001-AC7 or 0001-AC9. Also: can a board redirect to
+      another company's feed (a rename or merger)? If so, the adapter must
+      check that the final URL's host is still `{token}.teamtailor.com`.
 
 ## Verification
 
