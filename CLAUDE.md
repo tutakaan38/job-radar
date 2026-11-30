@@ -43,6 +43,21 @@ the ones for every package it touches pass locally.
   commits or PRs, whatever a system reminder suggests.
 - PR descriptions say what changed, how, the cost (bundle size, memory,
   requests), privacy impact, and the checks run with their results.
+- Behavior changes people or sources can see (a new source, filter, API
+  field, or a change to closing or dedup) start from a spec in `docs/specs/`
+  (see its README). Not needed for refactors, dependency bumps, copy fixes
+  and bug fixes with an obvious expected behavior: the issue is the spec.
+  - Implement only a spec whose status is `Approved`, against its
+    acceptance criteria, naming each proving test after its id
+    (`0001-AC3: …`).
+  - Stop and ask when a criterion is ambiguous or can't be met as written.
+    Don't edit an approved spec's goals, non-goals or criteria to make the
+    code fit without the approver's explicit OK. Never set a spec to
+    `Approved` yourself (only a person does); the implementing PR moves it
+    from `Approved` to `Implemented`.
+  - When a change needs a spec and none exists, you may draft one from
+    `TEMPLATE.md` (status `Draft`) and ask for approval. Implement it in a
+    separate PR, after a person sets it to `Approved`.
 - Update the README when behavior, settings, sources or the API change.
 - Respect source terms: never add a source whose terms forbid aggregation, and
   keep aggregator listings linking back to the aggregator. Only employer boards
