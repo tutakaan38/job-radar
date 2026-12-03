@@ -77,6 +77,8 @@ jobs:
         with:
           fetch-depth: 0
       - run: scripts/check-commits.sh "origin/${{ github.base_ref }}" "${{ github.event.pull_request.head.sha }}"
+      # The Claude Code hook that enforces the same rules locally.
+      - run: .claude/hooks/guard-bash.test.sh
 
   deploy:
     needs: [backend, frontend]

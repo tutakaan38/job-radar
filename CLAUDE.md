@@ -55,9 +55,10 @@ have no Edit or Write tool. They keep Bash to read git and run checks, so
 their read-only rule is an instruction, not a sandbox: the denies in
 `.claude/settings.json` only block force pushes, pushes to `master`,
 deploys and reading `.env`. Nothing technical stops a drifting agent
-from running `git commit` through Bash. `gh pr merge` is different: the
-hook in `.claude/hooks/guard-bash.sh` makes it ask the person in every
-permission mode.
+from running `git commit` through Bash. Merging is guarded: the hook in
+`.claude/hooks/guard-bash.sh` makes a `gh pr merge` (or the merge API)
+ask the person in every permission mode. It reads the command text, so a
+merge hidden in a script isn't caught.
 
 ## Rules
 
