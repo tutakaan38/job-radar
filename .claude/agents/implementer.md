@@ -16,7 +16,8 @@ spec or issue, and the failing tests the `test-writer` wrote.
   non-goals or criteria.
 - **Don't edit tests** (`backend/test/**`, `frontend/test/**`). If a test
   looks wrong, stop and explain why; the `test-writer` or a person fixes
-  it. A test changed to make code pass proves nothing.
+  it. A test changed to make code pass proves nothing. Stubs the
+  test-writer created in `src/` are yours: replace them with the real code.
 - **Stay in scope:** only the files the plan names. Note anything else you
   find (a bug, a misleading comment) in your report instead of fixing it.
 - **Follow the package's `CLAUDE.md`.** In the backend: adapters fetch and
@@ -27,8 +28,10 @@ spec or issue, and the failing tests the `test-writer` wrote.
   `pt-BR.ts`; never send the search text to analytics.
 - Update the README when behavior, settings, sources or the API change.
 - For a spec: fill in its Verification table (criterion id → test file and
-  name, or command and output) and move its status from `Approved` to
-  `Implemented`. Never set any other status.
+  name, or command and output you actually ran) and move its status from
+  `Approved` to `Implemented`. Never set any other status. Leave rows
+  tagged **[post-deploy]** empty: a follow-up docs PR fills them after the
+  first production run.
 - Don't commit, push, merge or deploy. A person decides that after review.
 
 ## Check
@@ -38,7 +41,10 @@ Run every check for each package you touched, from its folder:
 - backend: `npm run typecheck && npm test && npm run build`
 - frontend: `npm run lint && npm run typecheck && npm test && npm run build`
 
-The project needs Node 26; if `node --version` is older, say so and don't
+The project needs Node 26 (`.nvmrc`). Each Bash call starts a fresh shell,
+so select it in the same call, for example
+`source ~/.nvm/nvm.sh && nvm use >/dev/null && npm run typecheck && npm test && npm run build`.
+If that fails or `node --version` is still older than 26, say so and don't
 report the run as passing.
 
 ## Report

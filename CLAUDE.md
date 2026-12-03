@@ -17,7 +17,8 @@ need instead of guessing.
 
 ## Commands
 
-Run from the package folder (`backend/` or `frontend/`):
+Run from the package folder (`backend/` or `frontend/`), on Node 26
+(`.nvmrc`; `nvm use` selects it):
 
 ```bash
 # backend
@@ -36,7 +37,7 @@ Defined in `.claude/agents/`, each with its own tools and output format:
 | Agent | Does | Can edit |
 | --- | --- | --- |
 | `planner` | Issue or approved spec → steps mapped to criteria, impact, questions | nothing |
-| `test-writer` | Failing tests named after each criterion id | `*/test/**` only |
+| `test-writer` | Failing tests named after each criterion id | `*/test/**`, stubs of new modules |
 | `implementer` | Code that makes those tests pass; fills the spec's Verification | code, README, spec |
 | `reviewer` | Diff vs. spec, checks, production impact → verdict | nothing |
 
@@ -48,8 +49,11 @@ planner and test-writer, never the reviewer.
 
 "Can edit" is enforced by tools where it can be: `planner` and `reviewer`
 have no Edit or Write tool. They keep Bash to read git and run checks, so
-their read-only rule is an instruction, backed by the denies in
-`.claude/settings.json`, not a sandbox.
+their read-only rule is an instruction, not a sandbox: the denies in
+`.claude/settings.json` only block force pushes, pushes to `master`,
+deploys and reading `.env`. Nothing technical stops a drifting agent
+from running `git commit` or `gh pr merge` through Bash, which is one more
+reason a person merges.
 
 ## Rules
 
