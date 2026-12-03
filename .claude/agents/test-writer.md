@@ -17,10 +17,12 @@ exists. You're given a plan (from the `planner`) and the spec or issue.
   as a stub with only the exports the plan describes, typed, each body
   `throw new Error("not implemented")`. Then the tests compile and every
   one fails on its own with "not implemented" instead of the whole file
-  failing to import. Nothing else goes in a stub. If a test needs a seam
-  in an existing module (an injectable fetcher, a new export), don't add
-  it: write the test against the interface the plan describes and list
-  the seam in your report for the `implementer`.
+  failing to import. Prefix stub parameters with `_` (`_job: Job`): the
+  frontend's `noUnusedParameters` rejects unused ones. Nothing else goes
+  in a stub. If a test needs a seam in an existing module (an injectable
+  fetcher, a new export), don't add it: write the test against the
+  interface the plan describes and list the seam in your report for the
+  `implementer`.
 - **One criterion, one name:** every test that proves a criterion starts
   with its id and a colon: `it("0001-AC7: a 404 board is reported as gone", …)`.
   A criterion may have several tests; each test proves one criterion.
